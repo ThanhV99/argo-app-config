@@ -1,0 +1,13 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: argocd
+
+resources:
+  - base/rollouts-extension.yaml
+
+components:
+  - https://github.com/argoproj-labs/argocd-extensions/manifests
+patches:
+  - path: overlay/argocd-cm.yaml
+  - path: overlay/argocd-rbac-cm.yaml

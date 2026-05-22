@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: argocd-bootstrap
+  namespace: argocd
+spec:
+  generators:
+    - git:
+        repoURL: https://github.com/ThanhV99/argo-app-config
+        revision: HEAD
+        directories:
+          - path: argocd/manifests/*
+  template:
+    metadata:
+      name: "argocd-{{path.basename}}"
+    spec:
+      project: default
+      syncPolicy:
+        automated:
+          allowEmpty: true
+          prune: false
+          selfHeal: true
+      sources:
+        - repoURL: https://github.com/ThanhV99/argo-app-config
+          targetRevision: HEAD
+          path: "{{path}}"
+      destination:
+        name: ops

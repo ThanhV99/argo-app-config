@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-rbac-cm
+  namespace: argocd
+data:
+  policy.default: role:readonly # Mặc định mọi user mới chỉ được xem
+  policy.csv: |
+    p, role:readwrite, applications, get, */*, allow
+    p, role:readwrite, applications, create, */*, allow
+    p, role:readwrite, applications, delete, *, allow
+    p, role:readexecute, applications, get, */*, allow
+    p, role:readexecute, applications, sync, */*, allow
+
+    g, admin, role:admin

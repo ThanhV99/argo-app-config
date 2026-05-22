@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-cm
+  namespace: argocd
+data:
+  ui.config: |
+    extensions:
+      - name: rollouts
+  # Cho phép các tài nguyên tự động đồng bộ mượt mà
+  resource.compareoptions: |
+    ignoreAggregatedRoles: true
+
+  accounts.thanhnd: login
