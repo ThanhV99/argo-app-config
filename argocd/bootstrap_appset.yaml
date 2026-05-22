@@ -25,4 +25,4 @@ spec:
           targetRevision: HEAD
           path: "{{path}}"
       destination:
-        name: ops
+        name: microk8s
